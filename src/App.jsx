@@ -6,7 +6,7 @@ import Navbar from '../Components/Navbar'
 import { useState } from 'react'
 import Login from '../Components/Login'
 import Cartitem from './Pages/Cartitem'
-import  ShopContextProvider  from './Context/ShopContext'
+import ShopContextProvider from './Context/ShopContext'
 import Footer from '../Components/Footer'
  
 const App = () => {

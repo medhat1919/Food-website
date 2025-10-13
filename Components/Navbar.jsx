@@ -21,7 +21,7 @@ const [open, setOpen] = useState('Home')
   return (
     <div ref={nav} className='flex justify-between items-center  mt-10'>
         <div>
-            <Link to="/">             <img src="logo.png" alt="" />
+            <Link to="/">             <img src="/logo.png" alt="" />
 </Link>
         </div>
         <ul className='hidden lg:flex gap-10 cursor-pointer'>
