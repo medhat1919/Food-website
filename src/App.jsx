@@ -1,33 +1,35 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Home from './Pages/Home'
 import About from './Pages/About'
-import Navbar from '../Components/Navbar'
-import { useState } from 'react'
-import Login from '../Components/Login'
-import Cartitem from './Pages/Cartitem'
+import ChefSpecials from './Pages/ChefSpecials'
+import Navbar from './components/Navbar'
+import Login from './components/Login'
+import Cart from './Pages/Cart'
 import ShopContextProvider from './Context/ShopContext'
-import Footer from '../Components/Footer'
- 
-const App = () => {
+import Footer from './components/Footer'
+import Contact from './Pages/Contact'
 
+const App = () => {
   const [log, setLog] = useState(false)
+
   return (
-    <>
     <ShopContextProvider>
-    {log?<Login log={log} setLog={setLog}/>:<></>}
- <div className=' w-[100%] px-[100px] '>
-        <Navbar log={log} setLog={setLog}/>
-         <Routes>
-            <Route path='/' element={<Home/>}/>
-            <Route path='/about' element={<About/>}/>
-            <Route path='/cart' element={<Cartitem/>}/>
-         </Routes>
-         <Footer/>
-    
-    </div>
+      <div className="min-h-screen flex flex-col bg-background">
+        {log && <Login setLog={setLog} />}
+        <Navbar setLog={setLog} />
+        <main className="flex-grow pt-24 space-y-20 md:space-y-32">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/specials" element={<ChefSpecials />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/contact" element={<Contact />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
     </ShopContextProvider>
-    </>
   )
 }
 

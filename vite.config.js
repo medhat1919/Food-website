@@ -5,6 +5,6 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/Food.Commerce/', // base path for GitHub Pages
+  base: '/Food-website/', // base path for GitHub Pages
   plugins: [react(), tailwindcss()],
 })
